@@ -1,0 +1,60 @@
+/* 引入 Tailwind CSS 的核心样式（基础/组件/工具类） */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式重置 & 基础配置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 页面整体样式 */
+body {
+  @apply bg-gray-50 text-gray-800 font-sans;
+  min-height: 100vh;
+}
+
+/* 任务卡片核心样式（关键！适配优先级指示器、hover 效果） */
+.task-card {
+  @apply bg-white rounded-lg shadow-md p-4 mb-3 transition-all hover:shadow-lg relative;
+}
+
+/* 弹窗遮罩层样式（创建/编辑任务的弹窗背景） */
+.fixed.inset-0.bg-black.bg-opacity-50 {
+  @apply z-40;
+}
+
+/* 拖拽相关样式优化（react-beautiful-dnd 适配） */
+.Draggable {
+  @apply cursor-grab;
+}
+.Draggable:active {
+  @apply cursor-grabbing;
+}
+
+/* 看板列容器样式优化 */
+.bg-gray-50.p-2.rounded-b-lg.min-h-\[300px\] {
+  @apply border border-gray-200;
+}
+
+/* 按钮 hover 效果增强 */
+button:hover {
+  @apply transition-colors duration-200;
+}
+
+/* 表单输入框焦点样式 */
+input:focus, textarea:focus, select:focus {
+  @apply outline-none ring-2 ring-blue-300 border-transparent;
+}
+
+/* 优先级标签/状态标签样式优化 */
+.rounded-full.text-white {
+  @apply text-xs font-medium;
+}
+
+/* 标签云样式（任务卡片中的标签） */
+.bg-gray-200.rounded-full {
+  @apply hover:bg-gray-300 transition-colors;
+}
